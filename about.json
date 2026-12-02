@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Compares the after-tax value of the same pre-tax income in an RRSP and a TFSA",
+    "Takes your tax rate now, your expected rate at withdrawal, the years and the return",
+    "Optionally invests the RRSP tax refund in a TFSA",
+    "Shows the break-even withdrawal rate where the two accounts tie",
+    "Line chart of both balances year by year"
+  ],
+  "how": "The RRSP grows the full amount and is taxed on withdrawal: `amount x (1 + r)^n x (1 - later rate)`. The TFSA grows the after-tax amount tax-free: `amount x (1 - rate now) x (1 + r)^n`. With the refund reinvested, its `amount x rate now` is added to the RRSP side. The break-even later rate is the rate now without the refund, and twice that with it.",
+  "topics": ["rrsp", "tfsa", "retirement-planning", "personal-finance", "canada"]
+}

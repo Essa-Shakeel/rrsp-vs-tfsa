@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" style="--accent:#c2410c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RRSP vs TFSA · Free Open-Source Calculator</title>
+<meta name="description" content="RRSP or TFSA? It comes down to your tax rate now vs later. See exactly how much.">
+<meta property="og:title" content="RRSP vs TFSA">
+<meta property="og:description" content="RRSP or TFSA? It comes down to your tax rate now vs later. See exactly how much.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/rrsp-vs-tfsa/">
+<meta property="og:image" content="https://essa-shakeel.github.io/rrsp-vs-tfsa/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/rrsp-vs-tfsa/assets/og.png">
+<meta name="theme-color" content="#c2410c">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#58 · Canadian Tax & Accounts</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/rrsp-vs-tfsa">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>RRSP vs TFSA</h1>
+    <p class="lead">RRSP or TFSA? It comes down to your tax rate now vs later. See exactly how much.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your numbers</h2>
+      <label class="field"><span>Pre-tax amount to save ($)</span><input type="number" name="amount" value="10000" min="0" step="any"><small>Money you could put in before tax, from this year's income.</small></label>
+      <div class="row">
+        <label class="field"><span>Tax rate now (%)</span><input type="number" name="taxNow" value="43" min="0" max="100" step="any"><small>Your combined marginal rate this year.</small></label>
+        <label class="field"><span>Tax rate at withdrawal (%)</span><input type="number" name="taxLater" value="30" min="0" max="100" step="any"><small>Your expected rate when you withdraw.</small></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Years invested</span><input type="number" name="years" value="25" min="0" max="100" step="1"></label>
+        <label class="field"><span>Annual return (%)</span><input type="number" name="returnPct" value="5.5" min="-99" max="100" step="any"></label>
+      </div>
+      <label class="check"><input type="checkbox" name="reinvest" checked><span>Invest the tax refund in a TFSA</span></label>
+      <p class="muted">Turn this off to compare the two accounts on the same after-tax cash, with the refund spent.</p>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <div class="chart"><canvas id="chart" role="img" aria-label="Line chart of after-tax value of the RRSP and the TFSA over the years"></canvas></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>Both accounts start from the same pre-tax income. The RRSP takes the full amount, so it grows as <code>amount x (1 + return)^years</code>, and the withdrawal is taxed at your later rate: <code>RRSP after tax = amount x (1 + return)^years x (1 - later rate)</code>.</p>
+    <p>The TFSA takes only the after-tax amount, <code>amount x (1 - rate now)</code>, and every dollar of growth is tax-free: <code>TFSA = amount x (1 - rate now) x (1 + return)^years</code>.</p>
+    <p>The RRSP refund, <code>amount x rate now</code>, is invested in a TFSA when the box is ticked. The TFSA room has to be there to take it.</p>
+    <p>The <strong>break-even rate</strong> is the rate at withdrawal where the two accounts tie. Without the refund it equals your rate now. With the refund it is twice that. The RRSP wins while your withdrawal rate stays below it.</p>
+    <p>Limits: the model ignores clawbacks, the Canada Pension Plan and Old Age Security effects of RRSP withdrawals, and the timing of refunds. Rates are flat and the return is steady. Check your own numbers before you decide.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/rrsp-vs-tfsa">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "rrsp-vs-tfsa",
+  "version": "1.0.0",
+  "description": "RRSP or TFSA? It comes down to your tax rate now vs later. See exactly how much.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/rrsp-vs-tfsa/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}
